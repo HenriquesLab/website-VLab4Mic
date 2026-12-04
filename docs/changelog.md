@@ -26,6 +26,15 @@ review of the manuscript.
   (`photobleaching_rate`, `set_photobleaching_rate`).
 - Set orientation with a random tilt for virtual samples
   (`orientation_tilt_max`), e.g. structures on the coverslip.
+- Random particle offsets relative to the detector pixels
+  (`position_jitter_nm`), also sweepable.
+- `distinguishability_sweep` (with `"Modality.parameter"` sweeps),
+  `feature_metrics` for parameter sweeps and
+  `distinguishability_from_features` for scoring feature tables, with null
+  control and permutation p-values.
+- Filament measurements: `measure_filament_width` and
+  `filament_strip_profiles` (apparent breaks).
+- ATTO647N fluorophore template (pySTED parameters).
 - `local_plane` surface normals for flat and non-convex structures.
 - Opt-in photon-limited SMLM localisation precision (Mortensen et al. 2010).
 - Opt-in pixel dwell time for point-scanning modalities (`scanning`).

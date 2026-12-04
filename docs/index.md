@@ -12,6 +12,7 @@ hide:
 Simulate fluorescence microscopy experiments — build virtual samples, apply fluorescent labelling, and image across modalities — before stepping into the microscope room.
 
 [Get Started](getting-started.md){ .md-button .md-button--primary }
+[What's New](whats-new.md){ .md-button }
 [View on GitHub](https://github.com/HenriquesLab/VLab4Mic){ .md-button }
 
 
@@ -48,7 +49,22 @@ Simulate fluorescence microscopy experiments — build virtual samples, apply fl
 
     Systematically test parameter combinations and compare outputs — quantify how labelling efficiency, probe distance, or exposure time affect your images.
 
+-   :material-scale-balance:{ .lg .middle } **Structural Distinguishability**
+
+    ---
+
+    Simulate independent realisations and score how well two candidate structures can be told apart (accuracy and ROC AUC with confidence intervals).
+
+-   :material-ruler:{ .lg .middle } **Single-Particle Measurements & Export**
+
+    ---
+
+    Measure ring radii, corners, breaks and resolved sites, and export emitter and localisation tables for other simulators and analysis software.
+
 </div>
+
+!!! tip "New in VLab4Mic 1.1"
+    Repeated realisations, structural distinguishability, single-particle measurements, position export, probe tilt, photobleaching and photon-limited SMLM precision. [Take the tour →](whats-new.md)
 
 ---
 

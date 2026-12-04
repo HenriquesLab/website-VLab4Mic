@@ -61,6 +61,7 @@ markdown_extensions:
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
+  - What's New: whats-new.md
   - Notebooks: notebooks.md
   - Python Usage: python-usage.md
   - Methods: methods.md

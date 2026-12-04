@@ -72,6 +72,18 @@ Pre-configured probes tuned to particular structures.
 | **AiryScan** | Zeiss AiryScan detector (narrower Gaussian, no pixel reassignment) | 60 × 60 × 230 | 40 |
 | **STED** | 2D STED (effective resolution, no depletion physics) | 20 × 20 × 300 | 15 |
 | **SMLM** | Single-molecule localisation: localisations (precision 5 nm, 5 per emitter) rendered without PSF convolution | 8 × 8 × 8 (emitters only) | 2 |
-
-The PSF widths are the effective resolution of each method, a user input; set them to the values measured on your instrument with `update_modality`.
 | **Reference** | Idealised diffraction-limited reference | 5 × 5 × 5 | 5 |
+
+The PSF widths are the effective resolution of each method, a user input; set them to the values measured on your instrument with `update_modality`. Every modality template has a `detector.scanning` flag (point scanning, `exp_time` is the pixel dwell time) and a `detector.noise.em_gain` flag (EMCCD gain).
+
+---
+
+## Fluorophores
+
+| Fluorophore | Photon yield (photons/s) | Photobleaching rate (per frame) | Notes |
+| --- | --- | --- | --- |
+| **AF647** | 100 000 | 0 | Default far-red dye |
+| **AF488** | 10 000 | 0 | |
+| **ATTO647N** | 150 000 | 1 × 10⁻⁵ | Parameters from pySTED (Nat. Mach. Intell. 2024), for STED simulations and simulator handoffs |
+
+Change a probe's fluorophore with `probe_fluorophore="ATTO647N"`, and the photobleaching rate with `experiment.set_photobleaching_rate(...)`.

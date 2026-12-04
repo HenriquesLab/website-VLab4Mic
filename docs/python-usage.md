@@ -57,6 +57,21 @@ from vlab4mic.sweep_generator import run_parameter_sweep
 help(run_parameter_sweep)
 ```
 
+```python
+from vlab4mic.experiments import run_replicates
+from vlab4mic.analysis import distinguishability, particle_measures
+help(run_replicates)
+help(distinguishability.distinguishability_sweep)
+help(particle_measures)
+```
+
+Check the installed version with:
+
+```python
+import vlab4mic
+print(vlab4mic.__version__)
+```
+
 ---
 
 ## Next Steps
@@ -67,7 +82,7 @@ help(run_parameter_sweep)
 
     ---
 
-    Detailed usage guide for `image_vsample` and `run_parameter_sweep`.
+    Detailed usage guide for `image_vsample`, `run_parameter_sweep`, `run_replicates`, distinguishability and measurements.
 
     [Methods →](methods.md)
 
