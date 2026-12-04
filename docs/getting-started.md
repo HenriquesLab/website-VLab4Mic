@@ -5,7 +5,7 @@ Choose the option that best suits your needs:
 | Option | Skills Needed | Best For |
 |--------|---------------|----------|
 | **[1. Google Colab](#option-1-google-colab)** | None | Beginners, teaching, quick experiments |
-| **[2. LabConstrictor Desktop App](#option-2-labconstructor-desktop-app)** | None | One-click local install, no Python required |
+| **[2. LabConstrictor Desktop App](#option-2-labconstrictor-desktop-app)** | None | One-click local install, no Python required |
 | **[3. Local Jupyter Notebooks](#option-3-local-jupyter-notebooks)** | Basic installation | Smooth widget-based use |
 | **[4. Python Scripts](#option-4-python-scripts)** | Comfortable with code | Full flexibility & automation |
 
