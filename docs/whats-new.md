@@ -205,15 +205,3 @@ These changes can alter results from scripts written for 0.1.x.
 | **SSIM** | Computed on 2-D images |
 
 The full list, including bug fixes, is in the [Changelog](changelog.md).
-
----
-
-## New Article Scripts
-
-Over twenty new scripts reproduce the revised figures: distinguishability of clathrin domes and flat lattices, damaged and under-labelled nuclear pores, PCNA trimers, filament breaks in microtubules and actin, nuclear pore ring radius for three labels, SMLM precision modes, handoffs to pySTED, and run times. Run them all with:
-
-```bash
-python generate_figures.py
-```
-
-[Browse all scripts →](examples.md#article-figure-scripts)

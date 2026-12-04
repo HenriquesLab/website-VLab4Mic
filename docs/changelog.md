@@ -40,9 +40,6 @@ review of the manuscript.
 - Opt-in pixel dwell time for point-scanning modalities (`scanning`).
 - Optional EMCCD gain (`em_gain`).
 - `get_parameters` / `save_parameters`, and `vlab4mic.__version__`.
-- Article scripts for Fig. 1c, the clathrin distinguishability analysis,
-  nuclear pore labels, gaps, PCNA, HIV response curves and run times;
-  `generate_figures.py`.
 
 ### Changed
 - Labelling: each epitope gets a labelling-efficiency trial before the
