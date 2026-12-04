@@ -2,15 +2,11 @@
 
 VLab4Mic **1.1** is the revision release of the manuscript. It adds repeated realisations, structural distinguishability, single-particle measurements and position export, and makes the labelling and imaging models more realistic. This page is a quick tour with short examples; each section links to the full guide in [Methods](methods.md).
 
-!!! tip "Installing 1.1"
-    Until 1.1 is published on PyPI, install it from GitHub:
-
+!!! tip "Upgrade"
     ```bash
-    pip install "git+https://github.com/HenriquesLab/VLab4Mic.git@revisions_update"
-    python -c "import vlab4mic; print(vlab4mic.__version__)"   # 1.1.0
+    pip install --upgrade vlab4mic
+    python -c "import vlab4mic; print(vlab4mic.__version__)"
     ```
-
-    Once released, `pip install --upgrade vlab4mic` is enough.
 
 ---
 
