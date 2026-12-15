@@ -23,8 +23,8 @@ Complete reference for all parameters accepted by `image_vsample`, `run_replicat
 | **probe_template** | Name of a pre-set probe configuration file (filename) |
 | **probe_name** | Optional. Alternative name to identify this probe |
 | **labelling_efficiency** | Probability that the probe binds a given epitope (float, default `1.0`) |
-| **probe_target_type** | Type of target: `"Sequence"`, `"Residue"`, or `"Primary"` |
-| **probe_target_value** | Specific value for the target type (e.g., amino acid sequence, residue info) |
+| **probe_target_type** | Type of target: `"Sequence"` (amino-acid sequence; placed at the average position of the atoms of each exact match), `"Atom_residue"` (residue type and atom name, optionally restricted to residue numbers and chains for site-specific labelling), or `"Primary"` (a primary probe, for secondary labelling) |
+| **probe_target_value** | Value for the target type: a sequence string (`"ELAVGSL"`), a dictionary with `"Atom"` and `"Residue"` keys for `"Atom_residue"`, or the name of the primary probe for `"Primary"` |
 | **probe_target_option** | Additional option for the probe target; used for secondary epitopes |
 | **probe_distance_to_epitope** | Distance from the probe paratope to the epitope along the probe axis, in Å (float) |
 | **probe_model** | 4-letter PDB ID for the atomic model of the probe itself |
@@ -45,9 +45,12 @@ Complete reference for all parameters accepted by `image_vsample`, `run_replicat
 
 | Parameter | Description |
 | --- | --- |
-| **structural_integrity** | Fraction of the particle rendered inaccessible to probes (float, 0–1) |
-| **structural_integrity_small_cluster** | Maximum distance between epitopes for the first (small) inaccessible cluster grouping (Å) |
-| **structural_integrity_large_cluster** | Minimum distance between epitopes for the second (large) inaccessible cluster grouping (Å) |
+| **structural_integrity** | Fraction of the epitopes kept (float, 0–1; 1 is the complete structure). The rest is removed as whole subunits, in a connected region, before labelling; removal stops within 5% of the requested fraction |
+| **structural_integrity_small_cluster** | Distance (Å) within which epitopes are grouped into one subunit. Must be smaller than the spacing between subunits |
+| **structural_integrity_large_cluster** | Distance (Å) between subunits within which they are neighbours: the removed region grows through neighbours, and what remains stays connected |
+
+!!! tip "Troubleshooting"
+    If structural integrity fails with *no partial disassembly is possible*, the small-cluster distance groups all epitopes into one subunit: use a distance smaller than the spacing between subunits.
 
 ---
 

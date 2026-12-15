@@ -1,6 +1,6 @@
 # What's New
 
-VLab4Mic **1.1** is the revision release of the manuscript. It adds repeated realisations, structural distinguishability, single-particle measurements and position export, and makes the labelling and imaging models more realistic. This page is a quick tour with short examples; each section links to the full guide in [Methods](methods.md).
+VLab4Mic **1.1.0** (15 December 2026; [doi:10.5281/zenodo.25229805](https://doi.org/10.5281/zenodo.25229805)) is the release used for the revised manuscript. It adds repeated realisations, structural distinguishability, single-particle measurements and position export, and makes the labelling and imaging models more realistic. This page is a quick tour with short examples; each section links to the full guide in [Methods](methods.md).
 
 !!! tip "Upgrade"
     ```bash
@@ -26,7 +26,7 @@ VLab4Mic **1.1** is the revision release of the manuscript. It adds repeated rea
 
     ---
 
-    Accuracy and ROC AUC, with bootstrap intervals, for telling two structures apart, from images, from replicates, across a sweep or from a feature table.
+    How well two structures can be told apart, as the cross-validated ROC AUC with a bootstrap interval, a permutation p-value and a null control; from images, from replicates, across a sweep or from a feature table.
 
     [Distinguishability →](methods.md#structural-distinguishability)
 
@@ -158,8 +158,8 @@ images, noiseless, experiment = image_vsample(
     structure_global_normal_orientation="local_plane",   # normals for flat surfaces
     random_orientations=False,
     random_rotations=True,                               # random in-plane rotation
-    orientation_tilt_max=20,                             # tilt up to 20° from +z
-    position_jitter_nm=50,                               # random offset relative to pixels
+    orientation_tilt_max=10,                             # tilt up to 10° from +z
+    position_jitter_nm=100,                              # ±100 nm offset relative to pixels
     multimodal=["STED"],
     run_simulation=True,
     random_seed=3,
@@ -200,7 +200,7 @@ These changes can alter results from scripts written for 0.1.x.
 | **Realisations** | Every rebuild of a virtual sample is a new realisation, reproducible from `random_seed` |
 | **Detector gain** | Deterministic, unless `em_gain: true` (EMCCD) |
 | **STED default** | 2D STED: 20 nm lateral, 300 nm axial (previously 20 nm axial) |
-| **AiryScan default** | 60 nm lateral (previously 61 nm) |
+| **Airyscan default** | 60 nm lateral (previously 61 nm) |
 | **Sweep tuples** | `(start, stop, step)` with `stop` included, for every parameter (previously `(min, max, nsteps)`) |
 | **SSIM** | Computed on 2-D images |
 

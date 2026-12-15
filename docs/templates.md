@@ -40,7 +40,9 @@ These probes work with any atomic structure. Specify your target using `probe_ta
 | **SNAP-tag** | Indirect label based on SNAP-tag with conjugated fluorophore | 6Y8P |
 | **Halo-tag** | Indirect label based on HaloTag with conjugated fluorophore | 5UXZ |
 
-Probe templates set the wobble (`binding.wobble_range.theta`, degrees; 10 for the antibody and nanobody probes) and the mean tilt (`binding.tilt`, degrees; 0 by default). Probe distances (`binding.distance`) are in Å.
+Probe templates place the paratope 1 nm (10 Å) from the epitope (2 nm for the anti-p24 primary antibody; the Linker is a 20 nm rigid spacer), set the wobble (`binding.wobble_range.theta`: 10° for antibodies and nanobodies, none for SNAP-tag, Halo-tag and fluorescent proteins) and the mean tilt (`binding.tilt`, 0° in all templates). Probe distances (`binding.distance`) are in Å.
+
+Linkage error, the distance from each fluorophore to its epitope, is not an input: it results from the probe model, the distance to epitope, the tilt and the wobble. Steric size is the largest dimension of the probe model.
 
 ### Structure-Specific Probes
 
@@ -65,16 +67,18 @@ Pre-configured probes tuned to particular structures.
 
 ## Modalities
 
-| Modality | Description | PSF shape XYZ (nm) | Pixel size (nm) |
-| --- | --- | --- | --- |
-| **Widefield** | Widefield epifluorescence | 130 × 130 × 400 | 100 |
-| **Confocal** | Laser scanning confocal | 100 × 100 × 300 | 70 |
-| **AiryScan** | Zeiss AiryScan detector (narrower Gaussian, no pixel reassignment) | 60 × 60 × 230 | 40 |
-| **STED** | 2D STED (effective resolution, no depletion physics) | 20 × 20 × 300 | 15 |
-| **SMLM** | Single-molecule localisation: localisations (precision 5 nm, 5 per emitter) rendered without PSF convolution | 8 × 8 × 8 (emitters only) | 2 |
-| **Reference** | Idealised diffraction-limited reference | 5 × 5 × 5 | 5 |
+Defaults as shipped in VLab4Mic 1.1.0.
 
-The PSF widths are the effective resolution of each method, a user input; set them to the values measured on your instrument with `update_modality`. Every modality template has a `detector.scanning` flag (point scanning, `exp_time` is the pixel dwell time) and a `detector.noise.em_gain` flag (EMCCD gain).
+| Modality | Description | Effective resolution σ, lateral × axial (nm) | PSF voxel (nm) | Pixel size (nm) | Depth of field (nm) |
+| --- | --- | --- | --- | --- | --- |
+| **Widefield** | Widefield epifluorescence | 130 × 400 | 10 | 100 | 1000 |
+| **Confocal** | Laser scanning confocal | 100 × 300 | 10 | 70 | 1000 |
+| **AiryScan** | Airyscan, modelled as a narrower Gaussian without pixel reassignment | 60 × 230 | 10 | 40 | 1000 |
+| **STED** | 2D STED: depletion in the lateral plane only, confocal-like axial width; no depletion physics | 20 × 300 | 5 | 15 | 100 |
+| **SMLM** | Localisation microscopy: localisation precision 5 × 5 nm (fixed) or photon-limited (axial 2.5 × lateral); 5 localisations per emitter, rendered with a Gaussian of the lateral precision, without PSF convolution | 5 × 5 (precision) | 2 | 2 | 100 |
+| **Reference** | Idealised reference | 5 × 5 | 5 | 5 | 100 |
+
+The effective resolution is the width of the Gaussian PSF that you assign to a method, a user input: set it to the value measured on your own instrument (line profiles across known structures, Fourier ring correlation or image decorrelation analysis) with `update_modality`. For SMLM the values are localisation precisions, not a PSF. Every modality template has a `detector.scanning` flag (point scanning, `exp_time` is the pixel dwell time) and a `detector.noise.em_gain` flag (EMCCD gain).
 
 ---
 

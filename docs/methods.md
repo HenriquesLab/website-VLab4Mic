@@ -257,8 +257,8 @@ sweep_gen = run_parameter_sweep(
     structure_normal_orientation="local_plane",  # normals for flat lattices
     random_orientations=[False],
     random_rotations=[True],
-    orientation_tilt_max=[20],                   # lying on the coverslip
-    position_jitter_nm=[50],
+    orientation_tilt_max=[10],                   # lying on the coverslip
+    position_jitter_nm=[100],                    # ±100 nm, as in Fig. 2
     labelling_efficiency=[0.5, 0.75, 1.0],
     default_metrics=["ssim", "pearson"],         # [] to skip them
     custom_metrics=feature_metrics(["aspect_ratio", "brightness"], fov_nm=300),
@@ -321,8 +321,8 @@ images, noiseless, experiment = image_vsample(
     random_orientations=False,
     random_rotations=True,          # random rotation about the particle axis
     sample_inital_orientation=[0, 0, 1],
-    orientation_tilt_max=20,        # axis drawn within 20° of +z
-    position_jitter_nm=[50, 50, 0], # x, y, z offsets drawn anew for every sample
+    orientation_tilt_max=10,        # axis drawn within 10° of +z (ventral geometry)
+    position_jitter_nm=[100, 100, 0], # x, y, z offsets drawn anew for every sample
     multimodal=["Confocal", "STED"],
     run_simulation=True,
     random_seed=3,
@@ -334,6 +334,17 @@ The same options can be changed on an existing experiment with `experiment.set_v
 ---
 
 ## Imaging Options
+
+VLab4Mic keeps four quantities distinct:
+
+| Quantity | Meaning |
+| --- | --- |
+| **PSF width** | Standard deviation of the Gaussian PSF of a diffraction-limited method |
+| **Effective resolution** | Width of the PSF that you assign to a method, including super-resolution methods; a user input (`lateral_resolution_nm`, `axial_resolution_nm`) |
+| **Localisation precision** | Standard deviation of the displacement of each SMLM localisation from its emitter |
+| **Rendering kernel** | Gaussian used to display SMLM localisations; by default its standard deviation equals the localisation precision |
+
+For widefield, confocal, Airyscan and STED, emitter positions are discretised, convolved with a 3D Gaussian of the effective resolution, summed over the depth of field about the focal plane (`depth_of_field_nm`) and binned to the detector pixel. For SMLM, each emitter yields a Poisson number of localisations, each displaced once by the localisation precision and rendered without a PSF. Defaults are listed in [Templates → Modalities](templates.md#modalities).
 
 ### Photobleaching
 
@@ -437,9 +448,12 @@ results, experiment = run_replicates(
     number_of_particles=1,
     multimodal=["SMLM", "STED"],
     random_seed=1,
-    export_directory="replicate_tables",   # optional: CSV tables for every realisation
+    export_directory="outputs",   # optional: write tables, parameters and images
+    name="npc",                   # optional: name of the folder and image files
 )
 ```
+
+With `export_directory`, a new folder `<export_directory>/<name>_replicates` is created (the folder used is in `experiment.replicates_directory`). It holds, for every realisation, a parameter file and the emitter and localisation tables (`<date>_rep000_parameters.yml`, `<date>_rep000_SMLM_ch0_AF647_localisations.csv`, ...) and one TIFF stack per modality and channel with the realisations one after the other (`npc_SMLM_ch0.tiff`). Pass `stack_images=False` to write one TIFF per realisation instead.
 
 Each element of `results` is a dictionary:
 
@@ -462,9 +476,15 @@ More realisations of an existing experiment can be drawn at any time with `exper
 
 ## Structural Distinguishability
 
-Structural distinguishability is the accuracy with which two candidate structures can be told apart under stated parameters. Images of each structure (one per realisation) are reduced to features, a classifier (standardisation, PCA, logistic regression) is evaluated by stratified k-fold cross-validation, and the out-of-fold scores give the accuracy and the area under the ROC curve (AUC), with bootstrap intervals over realisations. An AUC of 0.5 means the structures cannot be told apart; 1 means every image is assigned correctly.
+Structural distinguishability is how well two candidate structures can be told apart under stated parameters, measured as the cross-validated **area under the ROC curve (AUC)**: the probability that a random image of B scores higher than a random image of A. An AUC of 0.5 means the structures cannot be told apart; 1 means every image is assigned correctly.
 
-Every score also includes a **null control** (`null_auc`: two random halves of structure A, expected near 0.5) and, with `n_permutations`, a permutation **p-value**.
+For each candidate, N independent realisations are simulated, each with its own random labelling, orientation, position and noise. Each image is reduced to features chosen for the question. Features are standardised, decorrelated by PCA retaining 95% of the variance when more than two features are used, and classified by logistic regression under stratified 5-fold cross-validation, so every image is scored by a model that has not seen it. The score is reported with:
+
+- a 95% interval from 1,000 bootstrap resamples of the realisations (`auc_interval`, or `auc_low`/`auc_high` in tables);
+- a permutation **p-value** (`n_permutations`; 200 permutations give a smallest possible p of 0.005);
+- a **null control** (`null_auc`): two random halves of the realisations of one candidate, expected near 0.5. A null AUC far from 0.5 means too few realisations; increase N. In practice N = 100 per condition gives stable scores.
+
+Accuracy (threshold 0.5) is also returned.
 
 SSIM and Pearson correlation (used by parameter sweeps) measure similarity to a reference image; they do not measure distinguishability.
 
@@ -486,7 +506,7 @@ damaged, _ = run_replicates(structural_integrity=0.6, random_seed=2, **common)
 
 for modality in ["SMLM", "STED"]:
     score = distinguishability_from_replicates(
-        intact, damaged, modality=modality, n_permutations=1000, random_state=0
+        intact, damaged, modality=modality, n_permutations=200, random_state=0
     )
     print(modality, score["auc"], score["auc_interval"], score["null_auc"], score["p_value"])
 ```
@@ -699,3 +719,46 @@ params["simulation"]   # values actually used per modality, defaults taken, skip
 
 experiment.save_parameters("/path/to/output", name="npc_run")  # <date>_npc_run_parameters.yml
 ```
+
+---
+
+## From a Structure to a Distinguishability Estimate
+
+The steps below take you from a structure of interest to an estimate of whether a planned experiment can tell it apart from an alternative. They follow the Supplementary Protocol of the article.
+
+1. **Install.** Use Google Colab, the LabConstrictor desktop app, local Jupyter, or `pip install vlab4mic` ([Getting Started](getting-started.md)).
+2. **Choose the structure.** A PDB or mmCIF identifier, an AlphaFold model, or a custom assembly built in software such as ChimeraX (`structure`, `structure_is_path`).
+3. **Choose the probe.** Pick a [template](templates.md#probes) or define your own; set the epitope by sequence or residue, the distance to epitope, degree of labelling, tilt and wobble, and check the resulting linkage error against published values for your reagents. Choose how the outward direction at each epitope is computed: from the whole structure (`"scaling"`) or from local plane fits for flat or gently curved surfaces (`"local_plane"`).
+4. **Set the labelling.** Labelling efficiency and structural integrity expected for your sample (typical ranges below).
+5. **Build the virtual sample.** Number of particles, orientations (fixed, within a cone with `orientation_tilt_max`, or random), in-plane rotation, positions and depth, to match how the structure sits in your sample.
+6. **Choose the imaging methods.** Select the methods you are considering and set the effective resolution measured on your own instrument. For point-scanning methods, enable `scanning` and set the exposure time as the pixel dwell time.
+7. **Simulate and inspect** the noiseless and noisy images.
+8. **Repeat.** Run N independent realisations at fixed parameters (`run_replicates`, or `sweep_repetitions` in `run_parameter_sweep`). N = 100 per condition gives stable scores.
+9. **Score distinguishability.** Use `distinguishability` for two sets of images, or `feature_metrics` followed by `distinguishability_from_features` for a sweep. Read the AUC with its confidence interval, and check that the null control is close to 0.5.
+10. **Sweep** the parameters that matter for the decision, and identify the conditions where the AUC exceeds what the experiment needs.
+11. **Export** emitter or localisation positions (`export_positions`) for other simulators or your own analysis.
+
+### Recommended Parameter Ranges
+
+| Parameter | Physical meaning | Typical range | How to estimate it |
+| --- | --- | --- | --- |
+| **Labelling efficiency** | Fraction of epitopes that carry a probe | 0.2–0.9 | Count labelled copies on a reference structure of known stoichiometry, such as the eight Nup96 corners of the nuclear pore |
+| **Distance to epitope** | Distance from the epitope to the probe paratope; with the probe model, tilt and wobble it sets the linkage error | 1 nm (templates); resulting linkage error 0–17 nm | From structures of the probe bound to its epitope; check the linkage error against the apparent and known size of a reference structure |
+| **Wobble** | Angular freedom of the probe about its axis | 0–45° | About 10° for nanobodies and antibodies (template defaults); larger for flexible linkers |
+| **Structural integrity** | Fraction of the assembly present | 0.3–1.0 | Electron microscopy, or completeness of a reference structure in the same preparation |
+| **Effective resolution** | Width of the PSF a method delivers on your instrument | Per method ([defaults](templates.md#modalities)) | Line profiles across known structures, Fourier ring correlation or image decorrelation analysis |
+| **Localisation precision** | Displacement of each SMLM localisation from its emitter | 3–20 nm | From the localisation software, or nearest-neighbour analysis of your data |
+| **Photon budget** | Photons detected per localisation | 500–10,000 | From per-localisation photon counts reported by the localisation software |
+
+---
+
+## Model Assumptions and Limitations
+
+VLab4Mic forms images directly from emitter positions, without simulating raw frames, background or reconstruction, so the performance it reports is a **best case**: what an experiment can reach with ideal photophysics and a well-characterised instrument. A pilot experiment remains the final test. In particular:
+
+- STED has no depletion physics, and Airyscan is a narrower Gaussian without pixel reassignment; all PSFs are Gaussian. The effective resolution of each method is a user input.
+- Photoswitching kinetics are not modelled, and detector noise follows one camera model for all methods, including point-scanning ones.
+- Steric exclusion treats each probe as a sphere of its largest dimension, and bivalent antibody binding is not modelled.
+- Structures are rigid, and epitopes are labelled independently of their accessibility.
+
+For raw frames, depletion physics or photobleaching under STED, [export the positions](#exporting-emitter-and-localisation-tables) to a dedicated simulator such as pySTED, or to ThunderSTORM for SMLM.

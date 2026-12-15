@@ -24,6 +24,7 @@ The easiest way to start — no installation, no configuration, works entirely i
 |---------|-------------|----------|-------|
 | **Main Interface** | Create virtual samples & simulate imaging | [Notebook](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_main.ipynb) | [Open in Colab](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_main.ipynb) |
 | **Parameter Sweeps** | Configure & run simulation sweeps | [Notebook](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_parameter_sweeps.ipynb) | [Open in Colab](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_parameter_sweeps.ipynb) |
+| **Structural Distinguishability** | Score how well two structures can be told apart | [Notebook](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_distinguishability.ipynb) | [Open in Colab](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_distinguishability.ipynb) |
 
 !!! tip
     If the Colab link fails, download the `.ipynb` file from the Notebook column and upload it via **File → Upload notebook** in Google Colab.
@@ -72,7 +73,8 @@ pip install vlab4mic "vlab4micjupyter[local]"
 On first use, VLab4Mic may download required PDB/CIF structure files. These
 runtime files are stored in your user folder at `~/.vlab4mic/structures`, not in
 the installed Python package directory. Set `VLAB4MIC_STRUCTURE_DIR` to use a
-different cache location.
+different cache location. Results are saved to `~/vlab4mic_outputs` unless
+`VLAB4MIC_OUTPUT_DIR` is set.
 
 ### Step 3 — Launch Jupyter Lab
 
@@ -122,7 +124,7 @@ images, noiseless, experiment = image_vsample(
 
 fig, axs = plt.subplots(1, len(modalities))
 for i, mod in enumerate(modalities):
-    axs[i].imshow(images[mod][0], cmap="magma")
+    axs[i].imshow(images[mod]["ch0"][0], cmap="magma")  # channel "ch0", frame 0
     axs[i].set_title(mod)
 plt.show()
 ```
@@ -139,7 +141,7 @@ Check that VLab4Mic is installed correctly:
 import vlab4mic
 from importlib.metadata import version
 
-print("VLab4Mic", version("vlab4mic"))
+print("VLab4Mic", version("vlab4mic"))   # 1.1.0 or later
 ```
 
 Or run a minimal simulation:
