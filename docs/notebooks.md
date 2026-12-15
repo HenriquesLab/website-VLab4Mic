@@ -1,6 +1,6 @@
 # Jupyter Notebooks
 
-VLab4Mic codeless notebooks let you run imaging simulations and parameter sweeps **without writing code**.
+VLab4Mic codeless notebooks let you run imaging simulations, parameter sweeps and structural distinguishability analyses **without writing code**.
 
 ## Available Notebooks
 
@@ -8,6 +8,7 @@ VLab4Mic codeless notebooks let you run imaging simulations and parameter sweeps
 | --- | --- | --- | --- |
 | **Main Interface** | Create virtual samples and simulate image acquisition with multiple imaging modalities | [![Jupyter](https://img.shields.io/badge/jupyter-blue.svg?style=flat&logo=jupyter&logoColor=white)](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_main.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_main.ipynb) |
 | **Parameter Sweeps** | Generate and analyze simulations over parameter ranges for optimization | [![Jupyter](https://img.shields.io/badge/jupyter-blue.svg?style=flat&logo=jupyter&logoColor=white)](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_parameter_sweeps.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_parameter_sweeps.ipynb) |
+| **Structural Distinguishability** | Score how well imaging methods tell two candidate structures apart, and sweep the parameters that matter | [![Jupyter](https://img.shields.io/badge/jupyter-blue.svg?style=flat&logo=jupyter&logoColor=white)](https://github.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_distinguishability.ipynb) | [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://githubtocolab.com/HenriquesLab/VLab4Mic/blob/main/notebooks/VLab4Mic_distinguishability.ipynb) |
 
 ---
 
