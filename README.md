@@ -14,4 +14,4 @@ Use these build settings:
 - Root directory: repository root
 
 If the production Cloudflare URL or custom domain differs from
-`https://website-vlab4mic.pages.dev/`, update `site_url` in `mkdocs.yml`.
+`https://vlab4mic.henriqueslab.org/`, update `site_url` in `mkdocs.yml`.
